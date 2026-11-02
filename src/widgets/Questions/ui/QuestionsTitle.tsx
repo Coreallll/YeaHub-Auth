@@ -1,7 +1,6 @@
 import { useEffect, useRef } from "react";
 import Skeleton from "@/shared/ui/Skeleton/Skeleton.tsx";
 import styles from "./Questions.module.css";
-import { useSpecFilter } from "@/features/Filters/model/useSpecFilter.ts";
 import { useSidebarState } from "@/shared/hooks/useSidebarState.ts";
 import { Drawer } from "@/shared/ui/Drawer";
 import filtersBtn from "@/shared/assets/icons/filtersBtn.svg";
@@ -9,15 +8,16 @@ import closeBtn from "@/shared/assets/icons/closeBtn.svg";
 import QuestionsSidebar from "@/widgets/Questions/ui/QuestionsSidebar.tsx";
 import { useSpecializations } from "@/features/Filters/model/useSpecializations.ts";
 import { useSkills } from "@/features/Filters/model/useSkills.ts";
+import { useFilters } from "@/features/Filters/model/useFilters.ts";
 
 interface QuestionsTitleProps {
   isQuestionsLoading: boolean;
 }
 
 export default function QuestionsTitle({ isQuestionsLoading }: QuestionsTitleProps) {
-  const { specs, isSpecsLoading, isSpecsError } = useSpecializations();
-  const { specFilter } = useSpecFilter();
-  const { skills, isSkillsLoading, isSkillsError } = useSkills(specFilter);
+  const { specs } = useSpecializations();
+  const { specFilter } = useFilters();
+  const { skills } = useSkills(specFilter);
 
   const sidebarButtonRef = useRef(null);
   const questionsDrawerRef = useRef(null);
@@ -68,15 +68,7 @@ export default function QuestionsTitle({ isQuestionsLoading }: QuestionsTitlePro
                 alt="Кнопка закрытия сайдбара"
               />
             </button>
-            <QuestionsSidebar
-              specs={specs}
-              isSpecsLoading={isSpecsLoading}
-              isSpecsError={isSpecsError}
-              skills={skills}
-              isSkillsError={isSkillsError}
-              isSkillsLoading={isSkillsLoading}
-              className={styles.fixedSidebar}
-            />
+            <QuestionsSidebar className={styles.fixedSidebar} />
           </Drawer>
         </>
       )}

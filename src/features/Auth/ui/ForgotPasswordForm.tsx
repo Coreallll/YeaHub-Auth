@@ -1,4 +1,4 @@
-import { type LoginRequest } from "@/features/Auth/api/authApi.ts";
+import { type LoginFormValues } from "@/features/Auth/api/authApi.ts";
 import { useForm } from "react-hook-form";
 import styles from "@/features/Auth/ui/Form.module.css";
 import type { Dispatch, SetStateAction } from "react";
@@ -12,7 +12,7 @@ export default function ForgotPasswordForm({ setIsModalOpen }: ForgotPasswordFor
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginRequest>({ mode: "onSubmit", reValidateMode: "onChange" });
+  } = useForm<LoginFormValues>({ mode: "onSubmit", reValidateMode: "onChange" });
 
   const onSubmit = () => {
     setIsModalOpen(true);

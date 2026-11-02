@@ -8,7 +8,7 @@ interface UseQuestionsOptions {
   isFree?: boolean;
 }
 
-export const useQuestions = ({ isFree }: UseQuestionsOptions) => {
+export const useQuestions = ({ isFree }: UseQuestionsOptions = { isFree: true }) => {
   const { currentPage, cardsOnPage, changePage } = usePagination();
 
   const { specFilter, skillsFilter, complexityFilter, rateFilter } = useFilters();
@@ -27,7 +27,6 @@ export const useQuestions = ({ isFree }: UseQuestionsOptions) => {
       complexityFilter,
       rateFilter,
       collectionId: Number(collectionId),
-      isPrivate: false,
     },
     {
       skip: isFree !== true,

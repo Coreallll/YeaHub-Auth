@@ -8,13 +8,10 @@ interface QuestionFilters {
   rateFilter?: string[];
   collectionId?: number;
 }
-interface GetQuestionsArgs extends QuestionFilters {
-  isPrivate: boolean;
-}
 
 export const questionsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    getQuestions: builder.query<Question[], GetQuestionsArgs>({
+    getQuestions: builder.query<Question[], QuestionFilters>({
       async queryFn(
         { specFilter, skillsFilter, complexityFilter, rateFilter, collectionId },
         _api,

@@ -17,7 +17,7 @@ export default function Questions({ collection }: QuestionsProps) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
 
   const { questionsData, isQuestionsError, totalQuestionsPages, isQuestionsLoading } = useQuestions(
-    { isFree: collection.isFree },
+    { isFree: collection?.isFree },
   );
 
   const { currentPage, handleNextPage, handlePrevPage, handlePageClick } = usePagination();
