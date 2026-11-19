@@ -3,14 +3,19 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 export const useSkills = (spec?: string) => {
   const {
-    data: skills = [],
+    currentData,
     isLoading: isSkillsLoading,
     isFetching: isSkillsFetching,
     isError: isSkillsError,
-  } = useGetSkillsQuery(spec !== undefined ? { spec } : skipToken);
+  } = useGetSkillsQuery(
+    spec !== undefined && Number.isSafeInteger(Number(spec)) && Number(spec) > 0
+      ? { spec }
+      : skipToken,
+  );
 
   return {
-    skills,
+    skills: currentData ?? [],
+    isSkillsReady: currentData !== undefined && !isSkillsFetching && !isSkillsError,
     isSkillsLoading,
     isSkillsFetching,
     isSkillsError,

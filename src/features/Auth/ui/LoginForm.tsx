@@ -1,28 +1,20 @@
-import { useAppDispatch } from "@/shared/lib/hooks.ts";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { type LoginFormValues, useLoginMutation } from "@/features/Auth/api/authApi.ts";
 import { type SubmitHandler, useForm } from "react-hook-form";
-import { tokenStorage } from "@/shared/lib/authToken.ts";
-import { loggedIn } from "@/features/Auth/model/authSlice.ts";
 import styles from "./Form.module.css";
 import { useState } from "react";
 import eyeSlash from "@/shared/assets/icons/eyeSlash.svg";
+import { ROUTES } from "@/shared/config/routes.ts";
 
 export default function LoginForm() {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const routeState = location.state as { from?: string } | null;
-
-  const from =
-    typeof routeState?.from === "string" &&
-    routeState.from.startsWith("/") &&
-    !routeState.from.startsWith("//")
-      ? routeState.from
-      : "/";
-
   const [login, { isLoading, error }] = useLoginMutation();
+
+  const isStaleError =
+    error !== undefined &&
+    "status" in error &&
+    error.status === "CUSTOM_ERROR" &&
+    error.error === "SESSION_CHANGED";
+
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
 
   const {
@@ -33,14 +25,10 @@ export default function LoginForm() {
 
   const onSubmit: SubmitHandler<LoginFormValues> = async (values) => {
     try {
-      const response = await login({
+      await login({
         username: values.email,
         password: values.password,
       }).unwrap();
-
-      tokenStorage.set(response.access_token);
-      dispatch(loggedIn());
-      navigate(from, { replace: true });
     } catch (error) {
       console.error("Ошибка авторизации", error);
     }
@@ -90,12 +78,12 @@ export default function LoginForm() {
         {errors.password && <span className={styles.fieldError}>{errors.password.message}</span>}
         <Link
           className={styles.forgetPassLink}
-          to={"/auth/forgot-password"}
+          to={ROUTES.forgotPassword}
         >
           Забыли пароль?
         </Link>
       </label>
-      {error && <p>Не удалось войти</p>}
+      {error && !isStaleError && <p>Не удалось войти</p>}
       <button
         type="submit"
         disabled={isLoading}

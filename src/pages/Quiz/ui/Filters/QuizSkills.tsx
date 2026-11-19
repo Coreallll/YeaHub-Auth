@@ -6,9 +6,15 @@ import styles from "./QuizFilters.module.css";
 import { useState } from "react";
 
 export default function QuizSkills() {
-  const { watch, setValue } = useFormContext<QuizFormValues>();
+  const {
+    watch,
+    setValue,
+    formState: { errors },
+  } = useFormContext<QuizFormValues>();
   const spec = watch("specialization");
-  const { skills } = useSkills(String(spec));
+  const { skills, isSkillsLoading, isSkillsFetching, isSkillsError, isSkillsReady } = useSkills(
+    String(spec),
+  );
   const [showAllSkills, setShowAllSkills] = useState(false);
 
   const visibleSkills = showAllSkills ? skills : skills.slice(0, 20);
@@ -16,6 +22,7 @@ export default function QuizSkills() {
   const selectedSkills = watch("skills");
 
   function toggleSkill(id: number) {
+    if (!isSkillsReady || !skills.some((skill) => skill.id === id)) return;
     const isSelected = selectedSkills.includes(id);
     if (isSelected) {
       setValue(
@@ -27,9 +34,29 @@ export default function QuizSkills() {
     }
   }
 
+  if (isSkillsLoading || isSkillsFetching) {
+    return (
+      <section>
+        <h3 className={styles.sectionTitle}>Категории вопросов</h3>
+        <p>Загружаем навыки...</p>
+      </section>
+    );
+  }
+
+  if (isSkillsError) {
+    return (
+      <section>
+        <h3 className={styles.sectionTitle}>Категории вопросов</h3>
+        <p role="alert">Не удалось загрузить навыки.</p>
+      </section>
+    );
+  }
+
   return (
     <section>
       <h3 className={styles.sectionTitle}>Категории вопросов</h3>
+      {skills.length === 0 && <p>Для этой специализации навыки не найдены.</p>}
+      {errors.skills?.message && <p role="alert">{errors.skills.message}</p>}
       <ul className={styles.filtersList}>
         {visibleSkills.map((skill) => {
           const isSelected = selectedSkills.includes(skill.id);

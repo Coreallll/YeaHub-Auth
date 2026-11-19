@@ -1,8 +1,15 @@
 import { useGetProfileQuery } from "@/pages/Profile/api/profileApi.ts";
 
 export default function ProfilePage() {
-  const { data: profileData } = useGetProfileQuery();
-  console.log(profileData);
+  const { data: profileData, isLoading, isError } = useGetProfileQuery();
+
+  if (isLoading) {
+    return <div>Загружаем профиль...</div>;
+  }
+
+  if (isError || !profileData) {
+    return <div>Не удалось загрузить профиль.</div>;
+  }
 
   return (
     <div className="mainWrapper">

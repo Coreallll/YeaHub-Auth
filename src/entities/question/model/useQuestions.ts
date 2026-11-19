@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import { useParams } from "react-router-dom";
 import { usePagination } from "@/shared/lib/usePagination.ts";
-import { useFilters } from "@/features/Filters/model/useFilters.ts";
+import { useQuestionFilters } from "./useQuestionFilters";
 import { useGetQuestionsQuery } from "@/pages/Questions/api/questionsApi.ts";
 
 interface UseQuestionsOptions {
@@ -11,29 +10,19 @@ interface UseQuestionsOptions {
 export const useQuestions = ({ isFree }: UseQuestionsOptions = { isFree: true }) => {
   const { currentPage, cardsOnPage, changePage } = usePagination();
 
-  const { specFilter, skillsFilter, complexityFilter, rateFilter } = useFilters();
-
-  const { collectionId } = useParams();
+  const filters = useQuestionFilters();
 
   const {
-    data: questions,
+    currentData: questions,
     isLoading,
     isError: isQuestionsError,
     isFetching: isQuestionsFetching,
-  } = useGetQuestionsQuery(
-    {
-      specFilter,
-      skillsFilter,
-      complexityFilter,
-      rateFilter,
-      collectionId: Number(collectionId),
-    },
-    {
-      skip: isFree !== true,
-    },
-  );
+  } = useGetQuestionsQuery(filters, {
+    skip: isFree !== true,
+  });
 
-  const isQuestionsLoading = isFree === undefined || isLoading;
+  const isQuestionsLoading =
+    isFree === undefined || isLoading || (!questions && isQuestionsFetching);
 
   const totalQuestionsPages = questions ? Math.ceil(questions.length / cardsOnPage) : 0;
 

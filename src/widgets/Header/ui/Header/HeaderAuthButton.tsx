@@ -1,15 +1,11 @@
 import styles from "./Header.module.css";
 import { Link } from "react-router-dom";
-import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks.ts";
+import { useAppSelector } from "@/shared/lib/hooks.ts";
 import { useLogoutMutation } from "@/features/Auth/api/authApi.ts";
-import { tokenStorage } from "@/shared/lib/authToken.ts";
-import { loggedOut } from "@/features/Auth/model/authSlice.ts";
-import { baseApi } from "@/shared/api/baseApi.ts";
+import { ROUTES } from "@/shared/config/routes.ts";
 
 export default function HeaderAuthButton({ className = "" }) {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-
-  const dispatch = useAppDispatch();
 
   const [logout] = useLogoutMutation();
 
@@ -18,10 +14,6 @@ export default function HeaderAuthButton({ className = "" }) {
       await logout().unwrap();
     } catch (error) {
       console.error("Ошибка серверного выхода", error);
-    } finally {
-      tokenStorage.remove();
-      dispatch(loggedOut());
-      dispatch(baseApi.util.resetApiState());
     }
   };
 
@@ -46,13 +38,13 @@ export default function HeaderAuthButton({ className = "" }) {
       ) : (
         <>
           <Link
-            to={"auth/login"}
+            to={ROUTES.login}
             className={styles.authLink}
           >
             Вход
           </Link>
           <Link
-            to={"auth/register"}
+            to={ROUTES.register}
             className={styles.authLinkFilled}
           >
             Регистрация

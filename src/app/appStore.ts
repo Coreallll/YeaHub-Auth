@@ -2,10 +2,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import { baseApi } from "@/shared/api/baseApi.ts";
 import { saveQuizState } from "@/pages/Quiz/model/quizState.ts";
 import { rootReducer } from "@/app/appReducer.ts";
+import { authApi } from "@/features/Auth/api/authApi";
 
 const store = configureStore({
   reducer: rootReducer,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(baseApi.middleware),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat(baseApi.middleware, authApi.middleware),
 });
 
 store.subscribe(() => {

@@ -1,5 +1,6 @@
 import { useAppSelector } from "@/shared/lib/hooks.ts";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { ROUTES } from "@/shared/config/routes.ts";
 
 export default function RequireAuth() {
   const { isAuthenticated, isAuthChecked } = useAppSelector((state) => state.auth);
@@ -10,7 +11,7 @@ export default function RequireAuth() {
   if (!isAuthenticated) {
     return (
       <Navigate
-        to="/auth/login"
+        to={ROUTES.login}
         replace
         state={{ from: location.pathname + location.search + location.hash }}
       ></Navigate>

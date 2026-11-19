@@ -1,6 +1,6 @@
 import styles from "../../DetailedPage.module.css";
 import arrowReturn from "@/shared/assets/icons/arrowReturn.svg";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useGetCollectionByIdQuery } from "@/pages/DetailedPage/DetailedCollectionPage/api/collectionByIdApi.ts";
 import DetailedCollectionPageSkeleton from "@/pages/DetailedPage/DetailedCollectionPage/ui/DetailedCollectionPageSkeleton.tsx";
 import DetailedCollectionTitle from "@/pages/DetailedPage/DetailedCollectionPage/ui/DetailedCollectionTitle.tsx";
@@ -9,11 +9,21 @@ import DetailedCollectionPageSidebar from "@/pages/DetailedPage/DetailedCollecti
 
 export default function DetailedCollectionPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const navigationState: unknown = location.state;
+  const collectionsSearch =
+    typeof navigationState === "object" &&
+    navigationState !== null &&
+    "collectionsSearch" in navigationState &&
+    typeof navigationState.collectionsSearch === "string" &&
+    navigationState.collectionsSearch.startsWith("?")
+      ? navigationState.collectionsSearch
+      : "";
 
   const { collectionId } = useParams();
   const {
-    data: collection,
-    isLoading: isCollectionLoading,
+    currentData: collection,
+    isFetching: isCollectionLoading,
     isError: isCollectionError,
   } = useGetCollectionByIdQuery(String(collectionId));
 
@@ -42,7 +52,7 @@ export default function DetailedCollectionPage() {
     <div className="wrapper">
       <button
         className={styles.returnBtn}
-        onClick={() => navigate("/collections")}
+        onClick={() => navigate(`/collections${collectionsSearch}`)}
       >
         <img
           src={arrowReturn}

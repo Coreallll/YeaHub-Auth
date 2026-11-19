@@ -2,22 +2,22 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./QuestionCard.module.css";
 import arrowIcon from "@/shared/assets/icons/arrow.svg";
 import arrowRightDetailed from "@/shared/assets/icons/arrowRightDetailed.svg";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import type { Question } from "@/entities/question/model/questionTypes.ts";
 import { HtmlContent } from "@/shared/ui/HtmlContent";
 
 interface QuestionCardProps {
   question: Question;
+  detailTo: string;
+  detailState?: unknown;
 }
 
-export default function QuestionCard({ question }: QuestionCardProps) {
+export default function QuestionCard({ question, detailTo, detailState }: QuestionCardProps) {
   const [open, setOpen] = useState(false);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const [height, setHeight] = useState(0);
 
   const navigate = useNavigate();
-
-  const { collectionId } = useParams();
 
   useEffect(() => {
     if (!contentRef.current) return;
@@ -60,7 +60,7 @@ export default function QuestionCard({ question }: QuestionCardProps) {
         </div>
         <button
           className={styles.detailedBtn}
-          onClick={() => navigate(`/collections/${collectionId}/questions/${question.id}`)}
+          onClick={() => navigate(detailTo, { state: detailState })}
         >
           Подробнее
           <img

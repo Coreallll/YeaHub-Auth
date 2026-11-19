@@ -2,7 +2,7 @@ import styles from "./CollectionCard.module.css";
 import collectionCardPlaceholder from "@/shared/assets/images/itemCardPlaceholder.png";
 import star from "@/shared/assets/icons/star.svg";
 import question from "@/shared/assets/icons/question.svg";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { Collection } from "@/entities/collection/model/collectionTypes.ts";
 import { getQuestionsWord } from "@/shared/utils/getQuestionWord.ts";
 
@@ -11,10 +11,12 @@ interface CollectionCardProps {
 }
 
 export default function CollectionCard({ collection }: CollectionCardProps) {
+  const location = useLocation();
   return (
     <Link
       className={styles.cardWrapper}
       to={`/collections/${collection.id}`}
+      state={{ collectionsSearch: location.search }}
     >
       <img
         className={styles.cardImg}

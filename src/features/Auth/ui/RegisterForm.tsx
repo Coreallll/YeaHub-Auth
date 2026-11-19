@@ -1,18 +1,11 @@
-import { useAppDispatch } from "@/shared/lib/hooks.ts";
-import { useNavigate } from "react-router-dom";
 import { useRegisterMutation } from "@/features/Auth/api/authApi.ts";
 import type { RegisterFormValues } from "@/features/Auth/model/types.ts";
 import { useForm, useWatch } from "react-hook-form";
-import { tokenStorage } from "@/shared/lib/authToken.ts";
-import { loggedIn } from "@/features/Auth/model/authSlice.ts";
 import { useEffect, useState } from "react";
 import styles from "@/features/Auth/ui/Form.module.css";
 import eyeSlash from "@/shared/assets/icons/eyeSlash.svg";
 
 export default function RegisterForm() {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
-
   const [registerUser, { isLoading }] = useRegisterMutation();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
@@ -38,12 +31,24 @@ export default function RegisterForm() {
   const onSubmit = async (data: RegisterFormValues) => {
     try {
       const { username, email, password } = data;
-      const response = await registerUser({ username, email, password }).unwrap();
 
-      tokenStorage.set(response.access_token);
-      dispatch(loggedIn());
-      navigate("/");
+      await registerUser({
+        username,
+        email,
+        password,
+      }).unwrap();
     } catch (error) {
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "status" in error &&
+        error.status === "CUSTOM_ERROR" &&
+        "error" in error &&
+        error.error === "SESSION_CHANGED"
+      ) {
+        return;
+      }
+
       console.error("Ошибка регистрации:", error);
 
       setError("root.server", {

@@ -1,23 +1,22 @@
 import styles from "@/pages/DetailedPage/DetailedPage.module.css";
 import arrowLeft from "@/shared/assets/icons/arrowLeft.svg";
 import arrowRight from "@/shared/assets/icons/arrowRight.svg";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 interface DetailedQuestionPageNavigateProps {
-  isPrevDisabled: boolean;
-  isNextDisabled: boolean;
-  prevQuestionId: number | null;
-  nextQuestionId: number | null;
+  prevTo: string | null;
+  nextTo: string | null;
+  navigationState?: unknown;
 }
 
 export default function DetailedQuestionPageNavigate({
-  isPrevDisabled,
-  isNextDisabled,
-  prevQuestionId,
-  nextQuestionId,
+  prevTo,
+  nextTo,
+  navigationState,
 }: DetailedQuestionPageNavigateProps) {
   const navigate = useNavigate();
-  const { collectionId } = useParams();
+  const isPrevDisabled = prevTo === null;
+  const isNextDisabled = nextTo === null;
 
   return (
     <div className={styles.shadowWrapper}>
@@ -25,7 +24,9 @@ export default function DetailedQuestionPageNavigate({
         <button
           disabled={isPrevDisabled}
           className={`${styles.pageNavBtn} ${isPrevDisabled && styles.disabled}`}
-          onClick={() => navigate(`/collections/${collectionId}/questions/${prevQuestionId}`)}
+          onClick={() => {
+            if (prevTo !== null) navigate(prevTo, { state: navigationState });
+          }}
         >
           <img
             src={arrowLeft}
@@ -36,7 +37,9 @@ export default function DetailedQuestionPageNavigate({
         <button
           disabled={isNextDisabled}
           className={`${styles.pageNavBtn} ${isNextDisabled && styles.disabled}`}
-          onClick={() => navigate(`/collections/${collectionId}/questions/${nextQuestionId}`)}
+          onClick={() => {
+            if (nextTo !== null) navigate(nextTo, { state: navigationState });
+          }}
         >
           Следующий
           <img

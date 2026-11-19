@@ -11,6 +11,8 @@ export const useClearFilters = () => {
       const params = new URLSearchParams(prevParams);
       params.set("specializations", "11");
       params.delete("skills");
+      params.delete("complexity");
+      params.delete("rate");
       params.delete("search");
       params.delete("isFree");
       params.delete("page");

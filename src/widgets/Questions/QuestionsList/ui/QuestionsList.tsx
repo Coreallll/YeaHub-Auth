@@ -4,9 +4,12 @@ import styles from "./QuestionsList.module.css";
 import { useClearFilters } from "@/shared/hooks/useClearFilters.ts";
 import type { Question } from "@/entities/question/model/questionTypes.ts";
 import { QuestionsListSkeleton } from "@/widgets/Questions/QuestionsList";
+import { getQuestionPath } from "@/shared/config/routes";
+import { useLocation } from "react-router-dom";
 
 interface QuestionListProps {
   questionsData: Question[];
+  collectionId?: string;
   isQuestionsLoading?: boolean;
   isQuestionsFetching?: boolean;
   isQuestionsError?: boolean;
@@ -14,11 +17,13 @@ interface QuestionListProps {
 
 export default memo(function QuestionsList({
   questionsData,
+  collectionId,
   isQuestionsLoading,
   isQuestionsFetching,
   isQuestionsError,
 }: QuestionListProps) {
   const clearFilters = useClearFilters();
+  const location = useLocation();
 
   return (
     <ul className={styles.questionList}>
@@ -31,6 +36,8 @@ export default memo(function QuestionsList({
           <QuestionCard
             key={question.id}
             question={question}
+            detailTo={`${getQuestionPath(question.id, collectionId)}${location.search}`}
+            detailState={location.state}
           />
         ))
       ) : (

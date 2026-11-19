@@ -15,7 +15,7 @@ export interface QuizFormValues {
 }
 
 export default function QuizPage() {
-  const { methods, onSubmit } = useQuizForm();
+  const { methods, onSubmit, canSubmit } = useQuizForm();
 
   return (
     <div className={styles.quizWrapper}>
@@ -39,6 +39,7 @@ export default function QuizPage() {
         <button
           className={styles.sumbitBtn}
           type="submit"
+          disabled={!canSubmit}
         >
           Начать
           <ArrowRight />

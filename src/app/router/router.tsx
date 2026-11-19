@@ -11,6 +11,7 @@ import { QuestionsPage } from "@/pages/Questions";
 import { ForgotPasswordPage } from "@/pages/ForgotPassword";
 import RequireAuth from "@/app/router/RequireAuth.tsx";
 import ProfilePage from "@/pages/Profile/ui/ProfilePage.tsx";
+import { ROUTES } from "@/shared/config/routes.ts";
 
 export const router = createBrowserRouter([
   {
@@ -27,8 +28,12 @@ export const router = createBrowserRouter([
         ),
       },
       {
-        path: "/Questions",
+        path: ROUTES.questions,
         element: <QuestionsPage />,
+      },
+      {
+        path: ROUTES.question,
+        element: <DetailedQuestionPage />,
       },
       {
         path: "/Collections",
@@ -39,7 +44,7 @@ export const router = createBrowserRouter([
         element: <DetailedCollectionPage />,
       },
       {
-        path: "/Collections/:collectionId/Questions/:questionId",
+        path: ROUTES.collectionQuestion,
         element: <DetailedQuestionPage />,
       },
       {
@@ -73,15 +78,15 @@ export const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       {
-        path: "/login",
+        path: ROUTES.login,
         element: <LoginPage />,
       },
       {
-        path: "/register",
+        path: ROUTES.register,
         element: <RegisterPage />,
       },
       {
-        path: "/forgot-password",
+        path: ROUTES.forgotPassword,
         element: <ForgotPasswordPage />,
       },
     ],

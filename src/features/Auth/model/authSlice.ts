@@ -1,5 +1,5 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { sessionExpired } from "@/shared/api/sessionEvents.ts";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { SessionSnapshot } from "@/shared/lib/authSession";
 
 interface AuthState {
   isAuthenticated: boolean;
@@ -15,24 +15,15 @@ const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
-    loggedIn: (state) => {
-      state.isAuthenticated = true;
-      state.isAuthChecked = true;
-    },
+    sessionSynced: (state, action: PayloadAction<Pick<SessionSnapshot, "status">>) => {
+      const { status } = action.payload;
 
-    loggedOut: (state) => {
-      state.isAuthenticated = false;
-      state.isAuthChecked = true;
+      state.isAuthenticated = status === "authenticated";
+      state.isAuthChecked = status !== "unknown";
     },
-  },
-  extraReducers: (builder) => {
-    builder.addCase(sessionExpired, (state) => {
-      state.isAuthenticated = false;
-      state.isAuthChecked = true;
-    });
   },
 });
 
-export const { loggedIn, loggedOut } = authSlice.actions;
+export const { sessionSynced } = authSlice.actions;
 
 export const authReducer = authSlice.reducer;

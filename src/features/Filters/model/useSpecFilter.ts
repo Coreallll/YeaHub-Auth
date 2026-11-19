@@ -11,6 +11,7 @@ export const useSpecFilter = () => {
       const params = new URLSearchParams(prevParams);
 
       params.set("specializations", nextSpec);
+      params.delete("skills");
       params.delete("page");
 
       return params;

@@ -4,6 +4,7 @@ import type { QuizFormValues } from "@/pages/Quiz/ui/QuizPage.tsx";
 import { useEffect } from "react";
 import { setQuizParams } from "@/pages/Quiz/model/quizSlice.ts";
 import { useAppDispatch } from "@/shared/lib/hooks.ts";
+import { useSkills } from "@/features/Filters/model/useSkills";
 
 export const useQuizForm = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -21,6 +22,18 @@ export const useQuizForm = () => {
   });
 
   function onSubmit(data: QuizFormValues) {
+    if (!isSkillsReady || data.specialization !== specialization) {
+      methods.setError("skills", {
+        message: "Дождитесь загрузки навыков выбранной специализации.",
+      });
+      return;
+    }
+    const validIds = new Set(availableSkills.map((skill) => skill.id));
+    if (data.skills.some((id) => !Number.isSafeInteger(id) || !validIds.has(id))) {
+      methods.setError("skills", { message: "Выберите навыки из списка текущей специализации." });
+      return;
+    }
+    methods.clearErrors("skills");
     dispatch(setQuizParams(data));
     navigate("/quiz/questions", {
       state: data,
@@ -31,6 +44,7 @@ export const useQuizForm = () => {
     control: methods.control,
     name: ["specialization", "skills", "complexity", "limit"],
   });
+  const { skills: availableSkills, isSkillsReady } = useSkills(String(specialization));
 
   useEffect(() => {
     const params = new URLSearchParams();
@@ -56,5 +70,5 @@ export const useQuizForm = () => {
     });
   }, [specialization, skills, complexity, limit, setSearchParams]);
 
-  return { methods, onSubmit };
+  return { methods, onSubmit, canSubmit: isSkillsReady };
 };

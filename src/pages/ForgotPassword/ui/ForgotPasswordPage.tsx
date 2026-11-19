@@ -3,6 +3,7 @@ import { FormContent } from "@/shared/ui/FormContent";
 import { EmailSentModal } from "@/pages/ForgotPassword/ui/EmailSentModal.tsx";
 import { useState } from "react";
 import ForgotPasswordForm from "@/features/Auth/ui/ForgotPasswordForm.tsx";
+import { ROUTES } from "@/shared/config/routes.ts";
 
 export default function ForgotPasswordPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,7 +21,7 @@ export default function ForgotPasswordPage() {
       <FormBottomBlock
         text="Нет аккаунта?"
         linkText="Зарегистрироваться"
-        to="/auth/register"
+        to={ROUTES.register}
       />
       <EmailSentModal
         isOpen={isModalOpen}

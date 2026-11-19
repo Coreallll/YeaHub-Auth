@@ -1,8 +1,11 @@
-import { type ReactNode, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks.ts";
-import { useRefreshMutation } from "@/features/Auth/api/authApi.ts";
-import { tokenStorage } from "@/shared/lib/authToken.ts";
-import { loggedIn, loggedOut } from "@/features/Auth/model/authSlice.ts";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import { useAppDispatch, useAppSelector } from "@/shared/lib/hooks";
+import { authSession, subscribeToSession } from "@/shared/lib/authSession";
+import { refreshSession } from "@/shared/api/refreshSession";
+import { requestRefresh } from "@/shared/api/requestRefresh";
+import { sessionSynced } from "@/features/Auth/model/authSlice";
+import { baseApi } from "@/shared/api/baseApi";
+import { recoverInterruptedLogin } from "@/features/Auth/model/sessionOperations";
 
 interface AuthInitializerProps {
   children: ReactNode;
@@ -13,34 +16,91 @@ export default function AuthInitializer({ children }: AuthInitializerProps) {
 
   const isAuthChecked = useAppSelector((state) => state.auth.isAuthChecked);
 
-  const [refresh] = useRefreshMutation();
+  const [attempt, setAttempt] = useState(0);
+  const [initializationError, setInitializationError] = useState<string | null>(null);
+  const previousCacheScope = useRef<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    let disposed = false;
 
-    const initializeAuth = async () => {
+    const reportError = (error: unknown) => {
+      if (disposed) return;
+
+      console.error("Ошибка проверки сессии:", error);
+
+      setInitializationError("Не удалось проверить авторизацию. Попробуйте ещё раз.");
+    };
+
+    const unsubscribe = subscribeToSession((session) => {
+      const accessMode = session.status === "authenticated" ? "user" : "guest";
+
+      const cacheScope = `${session.epoch}:${accessMode}`;
+
+      if (previousCacheScope.current !== cacheScope) {
+        previousCacheScope.current = cacheScope;
+
+        dispatch(baseApi.util.resetApiState());
+      }
+
+      dispatch(sessionSynced({ status: session.status }));
+      if (session.status === "authenticating") {
+        void recoverInterruptedLogin(session.epoch).catch(reportError);
+      }
+    }, reportError);
+
+    const initialize = async () => {
       try {
-        const response = await refresh().unwrap();
+        const session = await authSession.current();
 
-        if (cancelled) return;
+        if (disposed) return;
 
-        tokenStorage.set(response.access_token);
-        dispatch(loggedIn());
+        if (session.status !== "unknown") {
+          return;
+        }
+
+        const outcome = await refreshSession(session, requestRefresh);
+
+        if (disposed) return;
+
+        if (outcome.kind === "error") {
+          const current = await authSession.current();
+
+          if (!disposed && current.epoch === session.epoch && current.status === "unknown") {
+            reportError(outcome.error);
+          }
+        }
       } catch (error) {
-        console.error("Ошибка:", error);
-        if (cancelled) return;
-
-        tokenStorage.remove();
-        dispatch(loggedOut());
+        reportError(error);
       }
     };
-    initializeAuth();
+
+    void initialize();
+
     return () => {
-      cancelled = true;
+      disposed = true;
+      unsubscribe();
     };
-  }, [dispatch, refresh]);
+  }, [dispatch, attempt]);
 
   if (!isAuthChecked) {
+    if (initializationError !== null) {
+      return (
+        <div role="alert">
+          <p>{initializationError}</p>
+
+          <button
+            type="button"
+            onClick={() => {
+              setInitializationError(null);
+              setAttempt((value) => value + 1);
+            }}
+          >
+            Повторить
+          </button>
+        </div>
+      );
+    }
+
     return <div>Проверяем авторизацию...</div>;
   }
 

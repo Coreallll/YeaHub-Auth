@@ -7,15 +7,12 @@ import { useQuestions } from "@/entities/question/model/useQuestions.ts";
 import { usePagination } from "@/shared/lib/usePagination.ts";
 import { QuestionsTitle } from "@/widgets/Questions";
 import { Pagination } from "@/shared/ui/Pagination";
-import { useAppSelector } from "@/shared/lib/hooks.ts";
 
 export interface QuestionsProps {
   collection: Collection;
 }
 
 export default function Questions({ collection }: QuestionsProps) {
-  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-
   const { questionsData, isQuestionsError, totalQuestionsPages, isQuestionsLoading } = useQuestions(
     { isFree: collection?.isFree },
   );
@@ -23,16 +20,6 @@ export default function Questions({ collection }: QuestionsProps) {
   const { currentPage, handleNextPage, handlePrevPage, handlePageClick } = usePagination();
 
   const navigate = useNavigate();
-
-  console.log("Отладка вопросов:", {
-    isQuestionsError,
-    isQuestionsLoading,
-    isAuthenticated,
-    isFree: collection.isFree,
-    questionsData,
-    currentPage,
-    totalQuestionsPages,
-  });
 
   return (
     <div className="mainContent">
@@ -58,7 +45,10 @@ export default function Questions({ collection }: QuestionsProps) {
         </ul>
       ) : (
         <>
-          <QuestionsList questionsData={questionsData} />
+          <QuestionsList
+            questionsData={questionsData}
+            collectionId={collection.id}
+          />
           <Pagination
             isQuestionsLoading={isQuestionsLoading}
             currentPage={currentPage}
