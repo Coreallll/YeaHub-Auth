@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { usePagination } from "@/shared/lib/usePagination.ts";
-import { useQuestionFilters } from "./useQuestionFilters";
-import { useGetQuestionsQuery } from "@/pages/Questions/api/questionsApi.ts";
+import { useFilteredQuestions } from "./useFilteredQuestions";
 
 interface UseQuestionsOptions {
   isFree?: boolean;
@@ -10,16 +9,12 @@ interface UseQuestionsOptions {
 export const useQuestions = ({ isFree }: UseQuestionsOptions = { isFree: true }) => {
   const { currentPage, cardsOnPage, changePage } = usePagination();
 
-  const filters = useQuestionFilters();
-
   const {
-    currentData: questions,
+    questions,
     isLoading,
     isError: isQuestionsError,
     isFetching: isQuestionsFetching,
-  } = useGetQuestionsQuery(filters, {
-    skip: isFree !== true,
-  });
+  } = useFilteredQuestions(isFree !== true);
 
   const isQuestionsLoading =
     isFree === undefined || isLoading || (!questions && isQuestionsFetching);

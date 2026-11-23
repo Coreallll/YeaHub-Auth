@@ -1,6 +1,6 @@
 import type { Question } from "@/entities/question/model/questionTypes.ts";
 
-export const useQuestionNav = (questions: Question[], questionId: number) => {
+export const useQuestionNav = (questions: Pick<Question, "id">[], questionId: number) => {
   const currentQuestionId = Number(questionId);
 
   const questionIds = questions.map((question) => question.id);

@@ -8,24 +8,24 @@ import { useQuestionNav } from "@/entities/question/model/useQuestionsNav.ts";
 export const useQuizQuestions = () => {
   const quizParams = useAppSelector((state) => state.quizState.params);
 
-  const queryArgs = quizParams
-    ? {
-        specialization: quizParams.specialization,
-        skills: quizParams.skills,
-        complexity: quizParams.complexity,
-        limit: quizParams.limit,
-      }
-    : skipToken;
+  const questions = useAppSelector((state) => state.quizState.questions);
+  const queryArgs =
+    quizParams && questions.length === 0
+      ? {
+          specialization: quizParams.specialization,
+          skills: quizParams.skills,
+          complexity: quizParams.complexity,
+          limit: quizParams.limit,
+        }
+      : skipToken;
 
   const {
-    data: quizQuestions = [],
-    isLoading: isQuizQuestionsLoading,
+    currentData: quizQuestions = [],
+    isFetching: isFetchingQuestions,
     isError: isQuizQuestionsError,
   } = useGetQuizQuestionsQuery(queryArgs);
 
   const dispatch = useAppDispatch();
-
-  const questions = useAppSelector((state) => state.quizState.questions);
 
   const currentQuestionId = useAppSelector((state) => state.quizState.currentQuestionId);
 
@@ -93,7 +93,9 @@ export const useQuizQuestions = () => {
     questions,
     currentQuestion,
     currentQuestionId,
-    isQuizQuestionsLoading,
+    isQuizConfigured: quizParams !== null,
+    isQuizQuestionsLoading:
+      questions.length === 0 && (isFetchingQuestions || quizQuestions.length > 0),
     isQuizQuestionsError,
 
     handlePrevQuestion,

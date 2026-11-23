@@ -1,7 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { QuizFormValues } from "@/pages/Quiz/ui/QuizPage.tsx";
 import type { QuizParams } from "./QuizTypes.ts";
-import { loadQuizState } from "./quizState.ts";
 import type { Question } from "@/entities/question/model/questionTypes.ts";
 
 type QuizAnswerStatus = "KNOWN" | "UNKNOWN";
@@ -14,24 +13,24 @@ interface QuizAnswer {
 
 export interface QuizState {
   params: QuizParams | null;
-  questions: Question[];
+  questions: Pick<Question, "id" | "title" | "shortAnswer" | "imageSrc">[];
   currentQuestionId: number | null;
   answers: QuizAnswer[];
 }
 
-const defaultQuizState = {
+const defaultQuizState: QuizState = {
   params: null,
   questions: [],
   currentQuestionId: null,
   answers: [],
 };
 
-const initialState: QuizState = loadQuizState() ?? defaultQuizState;
-
 const quizStateSlice = createSlice({
   name: "quizState",
-  initialState,
+  initialState: defaultQuizState,
   reducers: {
+    restoreQuiz: (_state, action: PayloadAction<QuizState | undefined>) =>
+      action.payload ?? defaultQuizState,
     setQuestions: (state, action: PayloadAction<Question[]>) => {
       state.questions = action.payload;
     },
@@ -58,7 +57,7 @@ const quizStateSlice = createSlice({
   },
 });
 
-export const { setQuestions, setQuizParams, setCurrentQuestionId, setQuizAnswer } =
+export const { restoreQuiz, setQuestions, setQuizParams, setCurrentQuestionId, setQuizAnswer } =
   quizStateSlice.actions;
 
 export default quizStateSlice.reducer;

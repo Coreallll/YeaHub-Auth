@@ -3,10 +3,10 @@ import ThumbsUp from "@/shared/assets/icons/thumbsUp.svg?react";
 import ArrowRight from "@/shared/assets/icons/arrowRight.svg?react";
 import questionImage from "./questionImage.png";
 import { useNavigate } from "react-router-dom";
-import { useQuizQuestions } from "@/pages/Quiz/model/useQuizQuestions.ts";
+import { useAppSelector } from "@/shared/lib/hooks";
 
 export default function QuizStatisticPage() {
-  const { questions, answers } = useQuizQuestions();
+  const { questions, answers } = useAppSelector((state) => state.quizState);
 
   const navigate = useNavigate();
 

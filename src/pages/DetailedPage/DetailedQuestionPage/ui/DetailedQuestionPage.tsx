@@ -6,8 +6,7 @@ import styles from "@/pages/DetailedPage/DetailedPage.module.css";
 import DetailedQuestionPageSkeleton from "./DetailedQuestionPageSkeleton.tsx";
 import arrowReturn from "@/shared/assets/icons/arrowReturn.svg";
 import DetailedQuestionTitle from "./DetailedQuestionTitle.tsx";
-import { useQuestionFilters } from "@/entities/question/model/useQuestionFilters";
-import { useGetQuestionsQuery } from "@/pages/Questions/api/questionsApi.ts";
+import { useFilteredQuestions } from "@/entities/question/model/useFilteredQuestions";
 import { useGetQuestionByIdQuery } from "@/pages/DetailedPage/DetailedQuestionPage/api/questionByIdApi.ts";
 import { useQuestionNav } from "@/entities/question/model/useQuestionsNav.ts";
 import { DetailedQuestionPageSidebar } from "@/pages/DetailedPage/DetailedQuestionPage/DetailedQuestionPageSidebar";
@@ -16,7 +15,6 @@ import { getQuestionPath, ROUTES } from "@/shared/config/routes";
 export default function DetailedQuestionPage() {
   const navigate = useNavigate();
 
-  const filters = useQuestionFilters();
   const location = useLocation();
   const { collectionId, questionId } = useParams();
   const numericQuestionId = Number(questionId);
@@ -27,8 +25,8 @@ export default function DetailedQuestionPage() {
     (collectionId === undefined ||
       (Number.isSafeInteger(numericCollectionId) && numericCollectionId > 0));
 
-  const { currentData: allDetailedQuestions = [], isError: isNavigationError } =
-    useGetQuestionsQuery(filters, { skip: !isValidRoute });
+  const { questions: allDetailedQuestions = [], isError: isNavigationError } =
+    useFilteredQuestions(!isValidRoute);
 
   const {
     currentData: question,

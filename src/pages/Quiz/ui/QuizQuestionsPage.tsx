@@ -1,5 +1,5 @@
 import { useQuizQuestions } from "@/pages/Quiz/model/useQuizQuestions.ts";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { HtmlContent } from "@/shared/ui/HtmlContent";
 import styles from "./Quiz.module.css";
 import ArrowRight from "@/shared/assets/icons/arrowRight.svg?react";
@@ -9,6 +9,7 @@ export default function QuizQuestionsPage() {
   const {
     questions,
     currentQuestion,
+    isQuizConfigured,
     isQuizQuestionsLoading,
     isQuizQuestionsError,
 
@@ -29,11 +30,17 @@ export default function QuizQuestionsPage() {
     currentAnswer,
   } = useQuizQuestions();
 
-  const progress = (currentQuestionCount / questions.length) * 100;
-
   const navigate = useNavigate();
 
   const isFinishDisabled = !isNextDisabled || currentAnswer?.answer === undefined;
+
+  if (!isQuizConfigured)
+    return (
+      <Navigate
+        to="/quiz"
+        replace
+      />
+    );
 
   if (isQuizQuestionsLoading) {
     return <p>Загрузка...</p>;
@@ -48,11 +55,16 @@ export default function QuizQuestionsPage() {
           <ArrowRight className={styles.navBackIcon} />
           Назад
         </button>
-        <p>Ошибка при загрузке вопросов</p>
+        <p>
+          {isQuizQuestionsError
+            ? "Ошибка при загрузке вопросов"
+            : "По выбранным фильтрам вопросов нет"}
+        </p>
       </div>
     );
   }
 
+  const progress = (currentQuestionCount / questions.length) * 100;
   return (
     <div className={styles.quizPageWrap}>
       <div className={styles.quizWrapper}>

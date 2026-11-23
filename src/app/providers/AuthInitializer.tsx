@@ -7,6 +7,8 @@ import { sessionSynced } from "@/features/Auth/model/authSlice";
 import { baseApi } from "@/shared/api/baseApi";
 import { recoverInterruptedLogin } from "@/features/Auth/model/sessionOperations";
 
+import { syncQuizSession } from "@/app/appStore";
+
 interface AuthInitializerProps {
   children: ReactNode;
 }
@@ -39,6 +41,7 @@ export default function AuthInitializer({ children }: AuthInitializerProps) {
       if (previousCacheScope.current !== cacheScope) {
         previousCacheScope.current = cacheScope;
 
+        syncQuizSession(cacheScope);
         dispatch(baseApi.util.resetApiState());
       }
 

@@ -6,7 +6,6 @@ interface QuestionFilters {
   skillsFilter?: string[];
   complexityFilter?: string[];
   rateFilter?: string[];
-  searchFilter?: string;
   collectionId?: number;
 }
 
@@ -14,7 +13,7 @@ export const questionsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getQuestions: builder.query<Question[], QuestionFilters>({
       async queryFn(
-        { specFilter, skillsFilter, complexityFilter, rateFilter, searchFilter, collectionId },
+        { specFilter, skillsFilter, complexityFilter, rateFilter, collectionId },
         _api,
         _extraOptions,
         baseQuery,
@@ -71,12 +70,7 @@ export const questionsApi = baseApi.injectEndpoints({
           }
         }
 
-        const search = searchFilter?.trim().toLocaleLowerCase() ?? "";
-        return {
-          data: search
-            ? allQuestions.filter((question) => question.title.toLocaleLowerCase().includes(search))
-            : allQuestions,
-        };
+        return { data: allQuestions };
       },
     }),
   }),
