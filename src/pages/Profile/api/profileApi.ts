@@ -1,4 +1,5 @@
 import { baseApi } from "@/shared/api/baseApi.ts";
+import type { UserRole } from "@/features/Auth";
 import type { SocialLink } from "../model/socialLinks";
 
 export interface ProfileUser {
@@ -23,6 +24,7 @@ export function getActiveProfile(profiles: ProfessionalProfile[] = []) {
 }
 
 interface ProfileResponse extends ProfileUser {
+  userRoles: UserRole[];
   phone?: string;
   email: string;
   isVerified: boolean;
