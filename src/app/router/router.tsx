@@ -10,6 +10,9 @@ import AuthLayout from "@/app/layouts/AuthLayout/AuthLayout.tsx";
 import { QuestionsPage } from "@/pages/Questions";
 import { ForgotPasswordPage } from "@/pages/ForgotPassword";
 import RequireAuth from "@/app/router/RequireAuth.tsx";
+import RequireAdmin from "@/app/router/RequireAdmin";
+import ForbiddenPage from "@/pages/Forbidden";
+import AdminSpecializationsPage from "@/pages/AdminSpecializations";
 import ProfilePage from "@/pages/Profile/ui/ProfilePage.tsx";
 import ProfileEditPage from "@/pages/Profile/ui/ProfileEditPage";
 import { ROUTES } from "@/shared/config/routes.ts";
@@ -61,6 +64,10 @@ export const router = createBrowserRouter([
         element: <QuizStatisticPage />,
       },
       {
+        path: ROUTES.forbidden,
+        element: <ForbiddenPage />,
+      },
+      {
         path: "*",
         element: <NotFoundPage />,
       },
@@ -69,6 +76,19 @@ export const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      {
+        path: ROUTES.admin,
+        element: <RequireAdmin />,
+        children: [
+          {
+            element: <MainLayout />,
+            children: [
+              { index: true, element: <Navigate to={ROUTES.adminSpecializations} replace /> },
+              { path: ROUTES.adminSpecializations, element: <AdminSpecializationsPage /> },
+            ],
+          },
+        ],
+      },
       { path: ROUTES.profileEdit, element: <ProfileEditPage /> },
       {
         path: "/profile/:userId?",
