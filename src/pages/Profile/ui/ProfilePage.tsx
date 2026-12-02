@@ -184,7 +184,7 @@ export default function ProfilePage() {
   const user = ownPage ? mine : other.currentData;
 
   return (
-    <ProfileShell username={mine?.username ?? ""} avatarUrl={mine?.avatarUrl}>
+    <ProfileShell>
       {me.isError || (!ownPage && other.isError) ? (
         <p>Не удалось загрузить профиль.</p>
       ) : !mine || !user ? (

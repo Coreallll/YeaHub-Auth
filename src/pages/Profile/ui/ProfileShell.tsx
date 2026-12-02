@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
+import { hasAdminRole } from "@/features/Auth";
 import LogoutButton from "@/features/Auth/ui/LogoutButton";
 import { ROUTES } from "@/shared/config/routes";
 import ProfileHeader from "./ProfileHeader";
 import { Footer } from "@/widgets/Footer";
+import { useGetProfileQuery } from "../api/profileApi";
 import styles from "./ProfileShell.module.css";
 
 import HomeIcon from "./icons/home.svg?react";
@@ -13,6 +15,7 @@ import BlogIcon from "./icons/blog.svg?react";
 import MentorsIcon from "./icons/mentors.svg?react";
 import KnowledgeIcon from "./icons/knowledge.svg?react";
 import AnalyticsIcon from "./icons/analytics.svg?react";
+import SpecializationsIcon from "./icons/specializations.svg?react";
 
 const linkGroups = [
   [
@@ -28,15 +31,14 @@ const linkGroups = [
   ],
 ];
 
-export default function ProfileShell({
-  username,
-  avatarUrl,
-  children,
-}: {
-  username: string;
-  avatarUrl?: string | undefined;
-  children: ReactNode;
-}) {
+const adminLinks = [
+  { to: ROUTES.adminSpecializations, label: "Специализации", Icon: SpecializationsIcon },
+];
+
+export default function ProfileShell({ children }: { children: ReactNode }) {
+  const { currentData: viewer, isFetching, isError } = useGetProfileQuery();
+  const showAdminLinks = !isFetching && !isError && hasAdminRole(viewer?.userRoles);
+  const visibleGroups = showAdminLinks ? [...linkGroups, adminLinks] : linkGroups;
   const [compact, setCompact] = useState(() => window.matchMedia("(max-width: 1024px)").matches);
   const [desktopCollapsed, setDesktopCollapsed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -69,7 +71,7 @@ export default function ProfileShell({
       aria-label="Личный кабинет"
       className={styles.sidebar}
     >
-      {linkGroups.map((links) => (
+      {visibleGroups.map((links) => (
         <div
           key={links[0]?.to}
           className={styles.linkGroup}
@@ -124,8 +126,8 @@ export default function ProfileShell({
         data-collapsed={collapsed}
       >
         <ProfileHeader
-          username={username}
-          avatarUrl={avatarUrl}
+          username={viewer?.username ?? ""}
+          avatarUrl={viewer?.avatarUrl}
           collapsed={collapsed}
           onToggle={toggleMenu}
         />

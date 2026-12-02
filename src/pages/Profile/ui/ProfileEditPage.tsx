@@ -25,7 +25,7 @@ export default function ProfileEditPage() {
   const previous = steps[index - 1];
 
   return (
-    <ProfileShell username={user?.username ?? ""} avatarUrl={user?.avatarUrl}>
+    <ProfileShell>
       {isError ? (
         <p>Не удалось загрузить профиль.</p>
       ) : !user ? (
