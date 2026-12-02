@@ -11,6 +11,7 @@ import { QuestionsPage } from "@/pages/Questions";
 import { ForgotPasswordPage } from "@/pages/ForgotPassword";
 import RequireAuth from "@/app/router/RequireAuth.tsx";
 import ProfilePage from "@/pages/Profile/ui/ProfilePage.tsx";
+import ProfileEditPage from "@/pages/Profile/ui/ProfileEditPage";
 import { ROUTES } from "@/shared/config/routes.ts";
 
 export const router = createBrowserRouter([
@@ -63,14 +64,15 @@ export const router = createBrowserRouter([
         path: "*",
         element: <NotFoundPage />,
       },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    children: [
+      { path: ROUTES.profileEdit, element: <ProfileEditPage /> },
       {
-        element: <RequireAuth />,
-        children: [
-          {
-            path: "/profile",
-            element: <ProfilePage />,
-          },
-        ],
+        path: "/profile/:userId?",
+        element: <ProfilePage />,
       },
     ],
   },

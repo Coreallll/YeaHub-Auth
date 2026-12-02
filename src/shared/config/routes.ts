@@ -1,4 +1,5 @@
 export const ROUTES = {
+  profileEdit: "/profile/edit",
   login: "/login",
   register: "/register",
   forgotPassword: "/forgot-password",
