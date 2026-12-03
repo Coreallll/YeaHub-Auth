@@ -1,4 +1,4 @@
-import type { Specialization } from "@/features/Filters/model/specializationTypes.ts";
+import type { Specialization } from "@/entities/specialization";
 import type { User } from "@/shared/types/main.ts";
 
 export interface Company {

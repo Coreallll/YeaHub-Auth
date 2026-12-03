@@ -1,4 +1,4 @@
-import { useGetSpecializationsQuery } from "@/features/Filters/api/specializationsApi.ts";
+import { useGetSpecializationsQuery } from "@/entities/specialization";
 
 export const useSpecializations = () => {
   const {

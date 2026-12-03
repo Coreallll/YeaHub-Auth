@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useGetSpecializationsQuery } from "@/features/Filters/api/specializationsApi";
+import { useGetSpecializationsQuery } from "@/entities/specialization";
 import { getActiveProfile, useGetProfileQuery } from "../api/profileApi";
 import ProfileEditor, { type ProfileSection } from "./ProfileEditor";
 import ProfileShell from "./ProfileShell";

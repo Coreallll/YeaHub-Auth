@@ -1,6 +1,6 @@
 import type { User } from "@/shared/types/main.ts";
 import type { Skill } from "@/features/Filters/model/skillsTypes.ts";
-import type { Specialization } from "@/features/Filters/model/specializationTypes.ts";
+import type { Specialization } from "@/entities/specialization";
 
 export interface QuestionsParams {
   currentPage: number;

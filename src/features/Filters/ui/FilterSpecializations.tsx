@@ -1,4 +1,4 @@
-import type { Specialization } from "@/features/Filters/model/specializationTypes.ts";
+import type { Specialization } from "@/entities/specialization";
 import { useSpecFilter } from "@/features/Filters/model/useSpecFilter.ts";
 import { FilterSection } from "@/features/Filters";
 

@@ -1,22 +1,24 @@
 import { baseApi } from "@/shared/api/baseApi.ts";
 import type {
   Specialization,
+  SpecializationsPageParams,
   SpecializationsResponse,
-} from "@/features/Filters/model/specializationTypes.ts";
+} from "../model/specializationTypes";
+
+function specializationsPageRequest({ page, limit }: SpecializationsPageParams) {
+  return { url: "specializations", params: { page, limit } };
+}
 
 export const specializationsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getSpecializationsPage: builder.query<SpecializationsResponse, SpecializationsPageParams>({
+      query: specializationsPageRequest,
+    }),
     getSpecializations: builder.query<Specialization[], number | void>({
       async queryFn(_, _api, _extraOptions, baseQuery) {
         const limit = 100;
 
-        const firstResult = await baseQuery({
-          url: "specializations",
-          params: {
-            page: 1,
-            limit,
-          },
-        });
+        const firstResult = await baseQuery(specializationsPageRequest({ page: 1, limit }));
 
         if (firstResult.error) {
           return { error: firstResult.error };
@@ -29,13 +31,7 @@ export const specializationsApi = baseApi.injectEndpoints({
         const totalPages = Math.ceil(firstResponse.total / firstResponse.limit);
 
         for (let page = 2; page <= totalPages; page++) {
-          const result = await baseQuery({
-            url: "specializations",
-            params: {
-              page,
-              limit,
-            },
-          });
+          const result = await baseQuery(specializationsPageRequest({ page, limit }));
 
           if (result.error) {
             return { error: result.error };
@@ -54,4 +50,4 @@ export const specializationsApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetSpecializationsQuery } = specializationsApi;
+export const { useGetSpecializationsPageQuery, useGetSpecializationsQuery } = specializationsApi;

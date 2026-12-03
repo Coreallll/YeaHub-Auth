@@ -1,4 +1,4 @@
-import type { Specialization } from "@/features/Filters/model/specializationTypes.ts";
+import type { Specialization } from "@/entities/specialization";
 
 export interface Skill {
   id: number;
