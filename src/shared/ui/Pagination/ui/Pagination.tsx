@@ -31,6 +31,8 @@ export default function Pagination({
       <button
         className={styles.arrowBtn}
         onClick={handlePrevPage}
+        disabled={currentPage <= 1}
+        aria-label="Предыдущая страница"
       >
         <img
           className={styles.arrowIcon}
@@ -46,6 +48,7 @@ export default function Pagination({
           return (
             <button
               key={item}
+              aria-current={currentPage === item ? "page" : undefined}
               className={`${styles.paginationButton} ${currentPage === item ? styles.active : ""}`}
               onClick={() => handlePageClick(Number(item))}
             >
@@ -58,6 +61,8 @@ export default function Pagination({
       <button
         className={styles.arrowBtn}
         onClick={handleNextPage}
+        disabled={currentPage >= totalPages}
+        aria-label="Следующая страница"
       >
         <img
           className={`${styles.arrowIcon} ${styles.arrowRight}`}
