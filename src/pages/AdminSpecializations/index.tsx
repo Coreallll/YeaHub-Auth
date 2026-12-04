@@ -1,16 +1,21 @@
 import { useGetSpecializationsPageQuery } from "@/entities/specialization";
 import { usePagination } from "@/shared/lib/usePagination";
 import { Pagination } from "@/shared/ui/Pagination";
+import Search from "@/shared/ui/Search/Search";
+import { useSearchParams } from "react-router-dom";
 import SpecializationsTable from "./ui/SpecializationsTable";
 import styles from "./ui/Specializations.module.css";
 
 const pageSize = 5;
 
 export default function AdminSpecializationsPage() {
+  const [params] = useSearchParams();
+  const title = params.get("search")?.trim();
   const { currentPage, changePage, handlePrevPage, handleNextPage } = usePagination();
   const { currentData, isError, refetch } = useGetSpecializationsPageQuery({
     page: currentPage,
     limit: pageSize,
+    ...(title && { title }),
   });
   const totalPages = currentData ? Math.ceil(currentData.total / currentData.limit) : 0;
 
@@ -18,6 +23,9 @@ export default function AdminSpecializationsPage() {
     <section className={styles.page}>
       <h1>Специализации</h1>
       <div className={styles.card}>
+        <div className={styles.search}>
+          <Search placeholder="Поиск по названию" />
+        </div>
         {isError ? (
           <div className={styles.message}>
             Не удалось загрузить специализации.
@@ -32,7 +40,7 @@ export default function AdminSpecializationsPage() {
                 На этой странице нет специализаций.
                 <button type="button" onClick={() => changePage(1)}>На первую страницу</button>
               </>
-            ) : "Специализаций пока нет."}
+            ) : title ? "По вашему запросу ничего не найдено." : "Специализаций пока нет."}
           </div>
         ) : (
           <>

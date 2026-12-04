@@ -19,6 +19,13 @@
     overflow-x: auto;
     border-radius: 14px;
 }
+.search {
+    width: 100%;
+    max-width: 340px;
+}
+.search input {
+    border-radius: 12px;
+}
 .table {
     width: 100%;
     min-width: 680px;

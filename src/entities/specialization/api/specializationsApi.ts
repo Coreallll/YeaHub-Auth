@@ -5,8 +5,8 @@ import type {
   SpecializationsResponse,
 } from "../model/specializationTypes";
 
-function specializationsPageRequest({ page, limit }: SpecializationsPageParams) {
-  return { url: "specializations", params: { page, limit } };
+function specializationsPageRequest({ page, limit, title }: SpecializationsPageParams) {
+  return { url: "specializations", params: { page, limit, title } };
 }
 
 export const specializationsApi = baseApi.injectEndpoints({

@@ -11,6 +11,7 @@ export interface Specialization {
 export interface SpecializationsPageParams {
   page: number;
   limit: number;
+  title?: string;
 }
 
 export interface SpecializationListItem extends Specialization {

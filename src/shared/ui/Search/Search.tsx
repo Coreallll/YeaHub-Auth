@@ -3,7 +3,7 @@ import styles from "@/features/Filters/ui/Filters.module.css";
 import type { ChangeEvent } from "react";
 import useSearch from "@/shared/lib/useSearch.ts";
 
-export default function Search() {
+export default function Search({ placeholder = "Введите запрос..." }: { placeholder?: string }) {
   const { searchDraft, setSearchDraft } = useSearch();
 
   function handleSearch(event: ChangeEvent<HTMLInputElement>) {
@@ -21,7 +21,7 @@ export default function Search() {
         className={styles.searchInput}
         type="search"
         name="search"
-        placeholder="Введите запрос..."
+        placeholder={placeholder}
         value={searchDraft}
         onChange={handleSearch}
       />
