@@ -1,6 +1,6 @@
 import { baseApi } from "@/shared/api/baseApi.ts";
 import type {
-  Specialization,
+  SpecializationListItem,
   SpecializationsPageParams,
   SpecializationsResponse,
 } from "../model/specializationTypes";
@@ -14,7 +14,7 @@ export const specializationsApi = baseApi.injectEndpoints({
     getSpecializationsPage: builder.query<SpecializationsResponse, SpecializationsPageParams>({
       query: specializationsPageRequest,
     }),
-    getSpecializations: builder.query<Specialization[], number | void>({
+    getSpecializations: builder.query<SpecializationListItem[], number | void>({
       async queryFn(_, _api, _extraOptions, baseQuery) {
         const limit = 100;
 
