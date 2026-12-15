@@ -3,9 +3,9 @@ import type { User } from "@/shared/types/main";
 export interface Specialization {
   id: number;
   title: string;
-  slug: string;
-  description: string;
-  imageSrc: string | null;
+  slug?: string;
+  description: string | null;
+  imageSrc?: string | null;
 }
 
 export interface SpecializationsPageParams {

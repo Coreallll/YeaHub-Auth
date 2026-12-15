@@ -1,4 +1,9 @@
-export { useGetSpecializationsPageQuery, useGetSpecializationsQuery } from "./api/specializationsApi";
+export { default as SpecializationImage } from "./ui/SpecializationImage";
+export {
+  useGetSpecializationByIdQuery,
+  useGetSpecializationsPageQuery,
+  useGetSpecializationsQuery,
+} from "./api/specializationsApi";
 export type {
   Specialization,
   SpecializationListItem,

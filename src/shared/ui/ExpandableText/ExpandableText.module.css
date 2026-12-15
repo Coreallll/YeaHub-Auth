@@ -1,0 +1,20 @@
+.text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.text[data-preview="true"] {
+    max-height: var(--preview-height, 12lh);
+    overflow: hidden;
+}
+.text[data-preview="true"][data-overflow="true"] {
+    mask-image: linear-gradient(black calc(100% - 40px), transparent);
+}
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 12px auto 0;
+}
+.toggle[aria-expanded="true"] img {
+    transform: rotate(180deg);
+}

@@ -139,6 +139,16 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+.table .titleLink {
+    color: var(--black900);
+    text-decoration: underline;
+    text-decoration-color: var(--black200);
+    text-underline-offset: 3px;
+}
+.table .titleLink:hover, .table .titleLink:focus-visible {
+    color: var(--purple700);
+    text-decoration-color: currentColor;
+}
 .toggle {
     display: block;
     margin-top: 6px;
@@ -159,11 +169,8 @@
     color: var(--black800);
 }
 .thumbnail {
-    display: block;
     width: 92px;
-    height: 92px;
-    object-fit: cover;
-    border-radius: 12px;
+    font-size: 36px;
 }
 .message {
     display: grid;

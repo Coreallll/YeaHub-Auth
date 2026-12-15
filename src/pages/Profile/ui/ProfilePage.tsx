@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ROUTES } from "@/shared/config/routes";
-import arrowDown from "@/shared/assets/icons/arrowDown.svg";
+import ExpandableText from "@/shared/ui/ExpandableText";
 import figmaIcon from "@/shared/assets/icons/socialsIcons/figma.svg";
 import { skipToken } from "@reduxjs/toolkit/query";
 import {
@@ -21,44 +21,6 @@ interface CardsProps {
   user: ProfileUser;
   owner?: { email: string; isVerified: boolean; profiles: ProfessionalProfile[] };
   refreshing: boolean;
-}
-
-function ProfileDescription({ text }: { text: string }) {
-  const paragraph = useRef<HTMLParagraphElement>(null);
-  const [expanded, setExpanded] = useState(false);
-  const [overflows, setOverflows] = useState(false);
-  useEffect(() => {
-    const element = paragraph.current;
-    if (!element || expanded) return;
-    const observer = new ResizeObserver(() =>
-      setOverflows(element.scrollHeight > element.clientHeight + 1),
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [expanded, text]);
-  return (
-    <>
-      <p
-        ref={paragraph}
-        className={styles.description}
-        data-preview={!expanded}
-        data-overflow={overflows}
-      >
-        {text}
-      </p>
-      {overflows && (
-        <button
-          type="button"
-          className={styles.expandDescription}
-          aria-expanded={expanded}
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded ? "Свернуть" : "Развернуть"}
-          <img src={arrowDown} alt="" width="20" height="20" />
-        </button>
-      )}
-    </>
-  );
 }
 
 function ProfileCards({ user, owner, refreshing }: CardsProps) {
@@ -133,7 +95,12 @@ function ProfileCards({ user, owner, refreshing }: CardsProps) {
             {section === "about" ? (
               editor
             ) : (
-              <ProfileDescription text={profile?.description || "Описание пока не добавлено."} />
+              <div className={styles.description}>
+                <ExpandableText
+                  text={profile?.description || "Описание пока не добавлено."}
+                  buttonClassName={styles.expandDescription}
+                />
+              </div>
             )}
           </section>
           <section className={styles.card}>

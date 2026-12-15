@@ -363,21 +363,11 @@
   color: var(--red700);
 }
 .description {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  --preview-height: 6lh;
   color: var(--black700);
 }
 .expandDescription {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin: 12px auto 0;
   color: var(--purple700);
-}
-.expandDescription[aria-expanded="true"] img { transform: rotate(180deg); }
-.description[data-preview="true"] { max-height: 6lh; overflow: hidden; }
-.description[data-preview="true"][data-overflow="true"] {
-  mask-image: linear-gradient(black calc(100% - 40px), transparent);
 }
 .stepHint { max-width: 270px; color: var(--black700); line-height: 1.4; }
 .descriptionField { position: relative; }
@@ -520,5 +510,5 @@
   }
   .profile .card { border-radius: 16px; }
   .contacts { margin-top: 8px; }
-  .description[data-preview="true"] { max-height: 10lh; }
+  .description { --preview-height: 10lh; }
 }

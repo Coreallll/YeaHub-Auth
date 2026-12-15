@@ -1,9 +1,10 @@
 import { baseApi } from "@/shared/api/baseApi.ts";
 import type {
+  Specialization,
   SpecializationListItem,
   SpecializationsPageParams,
   SpecializationsResponse,
-} from "../model/specializationTypes";
+} from "@/entities/specialization";
 
 function specializationsPageRequest({ page, limit, title }: SpecializationsPageParams) {
   return { url: "specializations", params: { page, limit, title } };
@@ -11,6 +12,9 @@ function specializationsPageRequest({ page, limit, title }: SpecializationsPageP
 
 export const specializationsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
+    getSpecializationById: builder.query<Specialization, number>({
+      query: (id) => `specializations/${id}`,
+    }),
     getSpecializationsPage: builder.query<SpecializationsResponse, SpecializationsPageParams>({
       query: specializationsPageRequest,
     }),
@@ -50,4 +54,8 @@ export const specializationsApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useGetSpecializationsPageQuery, useGetSpecializationsQuery } = specializationsApi;
+export const {
+  useGetSpecializationByIdQuery,
+  useGetSpecializationsPageQuery,
+  useGetSpecializationsQuery,
+} = specializationsApi;

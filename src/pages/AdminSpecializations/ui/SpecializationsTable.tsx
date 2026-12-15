@@ -1,7 +1,9 @@
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table";
-import type { SpecializationListItem } from "@/entities/specialization";
+import { generatePath, Link, useLocation } from "react-router-dom";
+import { SpecializationImage, type SpecializationListItem } from "@/entities/specialization";
 import { useGetSkillsQuery } from "@/features/Filters/api/skillsApi";
-import placeholder from "@/shared/assets/images/itemCardPlaceholder.png";
+import { ROUTES } from "@/shared/config/routes";
+import OptionalIcon from "@/shared/ui/OptionalIcon";
 import styles from "./Specializations.module.css";
 
 function SpecializationSkills({ specializationId, expanded }: { specializationId: number; expanded: boolean }) {
@@ -19,11 +21,22 @@ function SpecializationSkills({ specializationId, expanded }: { specializationId
     <ul className={styles.skills}>
       {(expanded ? related : related.slice(0, 4)).map((skill) => (
         <li key={skill.id}>
-          {skill.imageSrc && <img src={skill.imageSrc} alt="" width="20" height="20" />}
+          <OptionalIcon src={skill.imageSrc} />
           {skill.title}
         </li>
       ))}
     </ul>
+  );
+}
+
+function SpecializationLink({ item }: { item: SpecializationListItem }) {
+  const { search } = useLocation();
+  const pathname = generatePath(ROUTES.adminSpecialization, { id: String(item.id) });
+
+  return (
+    <Link className={styles.titleLink} to={{ pathname, search }}>
+      {item.title}
+    </Link>
   );
 }
 
@@ -32,7 +45,9 @@ const columns: ColumnDef<SpecializationListItem>[] = [
     accessorKey: "imageSrc",
     header: "Картинка",
     cell: ({ row }) => (
-      <img className={styles.thumbnail} src={row.original.imageSrc || placeholder} alt="" />
+      <div className={styles.thumbnail}>
+        <SpecializationImage item={row.original} />
+      </div>
     ),
   },
   {
@@ -40,7 +55,7 @@ const columns: ColumnDef<SpecializationListItem>[] = [
     header: "Название",
     cell: ({ row }) => (
       <>
-        {row.original.title}
+        <SpecializationLink item={row.original} />
         <button type="button" className={styles.toggle} aria-expanded={row.getIsExpanded()} onClick={row.getToggleExpandedHandler()}>
           {row.getIsExpanded() ? "Свернуть" : "Развернуть"}
         </button>
