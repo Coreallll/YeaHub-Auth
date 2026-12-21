@@ -1,6 +1,7 @@
 export const ROUTES = {
   admin: "/admin",
   adminSpecializations: "/admin/specializations",
+  adminSpecializationCreate: "/admin/specializations/new",
   adminSpecialization: "/admin/specializations/:id",
   forbidden: "/403",
   profileEdit: "/profile/edit",

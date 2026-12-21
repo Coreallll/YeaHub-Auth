@@ -14,6 +14,7 @@ import RequireAdmin from "@/app/router/RequireAdmin";
 import ForbiddenPage from "@/pages/Forbidden";
 import AdminSpecializationsPage from "@/pages/AdminSpecializations";
 import AdminSpecializationPage from "@/pages/AdminSpecialization";
+import AdminSpecializationCreatePage from "@/pages/AdminSpecializationCreate";
 import ProfilePage from "@/pages/Profile/ui/ProfilePage.tsx";
 import ProfileEditPage from "@/pages/Profile/ui/ProfileEditPage";
 import { ROUTES } from "@/shared/config/routes.ts";
@@ -86,6 +87,7 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <Navigate to={ROUTES.adminSpecializations} replace /> },
               { path: ROUTES.adminSpecializations, element: <AdminSpecializationsPage /> },
+              { path: ROUTES.adminSpecializationCreate, element: <AdminSpecializationCreatePage /> },
               { path: ROUTES.adminSpecialization, element: <AdminSpecializationPage /> },
             ],
           },

@@ -8,6 +8,7 @@ interface SkillsParams {
 export const skillsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
     getSkills: builder.query<Skill[], SkillsParams>({
+      providesTags: ["Skills"],
       async queryFn({ spec }, _api, _extraOptions, baseQuery) {
         const limit = 100;
 

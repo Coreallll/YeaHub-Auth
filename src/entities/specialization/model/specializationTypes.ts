@@ -8,6 +8,14 @@ export interface Specialization {
   imageSrc?: string | null;
 }
 
+export interface CreateSpecializationRequest {
+  context: "PLATFORM";
+  skillIds: number[];
+  title: string;
+  description: string;
+  specializationImage?: string;
+}
+
 export interface SpecializationsPageParams {
   page: number;
   limit: number;

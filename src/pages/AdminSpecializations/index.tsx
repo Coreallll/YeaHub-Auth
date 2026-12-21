@@ -1,3 +1,5 @@
+import { Link, useLocation } from "react-router-dom";
+import { ROUTES } from "@/shared/config/routes";
 import {
   useGetSpecializationsPageQuery,
   useGetSpecializationsQuery,
@@ -13,6 +15,7 @@ import styles from "./ui/Specializations.module.css";
 const pageSize = 5;
 
 export default function AdminSpecializationsPage() {
+  const location = useLocation();
   const { searchParams, setSearchParams } = useUrlParams();
   const title = searchParams.get("search")?.trim();
   const selectedIds = new Set(searchParams.getAll("specializationId").filter(Boolean));
@@ -55,7 +58,12 @@ export default function AdminSpecializationsPage() {
 
   return (
     <section className={styles.page}>
-      <h1>Специализации</h1>
+      <div className={styles.heading}>
+        <h1>Специализации</h1>
+        <Link className={styles.create} to={{ pathname: ROUTES.adminSpecializationCreate, search: location.search }}>
+          Создать специализацию
+        </Link>
+      </div>
       <div className={styles.card}>
         <div className={styles.toolbar}>
           <SpecializationFilter
